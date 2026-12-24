@@ -1,0 +1,116 @@
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --panel2: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent2: #22c55e;
+  --danger: #ef4444;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.app-header {
+  padding: 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--panel2);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.logo {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--accent); display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 20px;
+}
+.brand h1 { margin: 0; font-size: 18px; }
+.subtitle { margin: 0; color: var(--muted); font-size: 13px; }
+
+.top-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-btn {
+  flex: 1; min-width: 70px;
+  background: var(--panel2); color: var(--text); border: 0; border-radius: 8px;
+  padding: 10px 8px; cursor: pointer; font-size: 14px;
+}
+.nav-btn.active { background: var(--accent); }
+
+main { padding: 16px; max-width: 1100px; margin: 0 auto; }
+
+.tab { display: none; }
+.tab.active { display: block; }
+
+.hero h2 { margin-top: 0; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); border-radius: var(--radius); padding: 14px; }
+.card h3 { margin: 0 0 6px; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+.howto { background: var(--panel); border-radius: var(--radius); padding: 14px; margin-top: 16px; }
+.howto ol { margin: 8px 0 0; padding-left: 20px; }
+
+.builder-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 768px) { .builder-layout { grid-template-columns: 1fr 1fr; } }
+
+.builder-form, .builder-preview { background: var(--panel); border-radius: var(--radius); padding: 16px; }
+
+label { display: block; margin-top: 12px; margin-bottom: 4px; font-size: 14px; color: var(--muted); }
+input[type="text"], input[type="password"], select, textarea {
+  width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--panel2);
+  background: var(--bg); color: var(--text); font-size: 15px;
+}
+input[type="color"] { width: 100%; height: 40px; border: 0; background: transparent; cursor: pointer; }
+input[type="range"] { width: 100%; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+
+.btn {
+  background: var(--panel2); color: var(--text); border: 0; border-radius: 8px;
+  padding: 10px 16px; cursor: pointer; font-size: 15px;
+}
+.btn.primary { background: var(--accent); }
+.btn:hover { opacity: 0.9; }
+
+.preview-box {
+  min-height: 120px; border-radius: var(--radius); padding: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: #00000033; border: 2px dashed var(--panel2);
+}
+.preview-box .widget { width: 100%; }
+
+textarea#code-output { font-family: monospace; font-size: 12px; resize: vertical; }
+
+.msg { color: var(--accent2); font-size: 14px; min-height: 20px; }
+.muted { color: var(--muted); }
+
+.mine-list { display: grid; gap: 12px; }
+.mine-item { background: var(--panel); border-radius: var(--radius); padding: 14px; }
+.mine-item .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mine-item .actions { margin-top: 8px; }
+.mine-item button { padding: 6px 10px; font-size: 13px; }
+
+.account-box { background: var(--panel); border-radius: var(--radius); padding: 16px; max-width: 480px; }
+
+.widget {
+  padding: 14px; border-radius: 12px; box-shadow: 0 4px 12px #0003;
+  width: 100%;
+}
+.widget .title { font-weight: 700; margin-bottom: 6px; opacity: 0.9; }
+.widget .big { font-size: 2em; font-weight: 700; line-height: 1.1; }
+.widget .small { font-size: 0.85em; opacity: 0.85; }
+.widget ul { list-style: none; padding: 0; margin: 6px 0 0; }
+.widget li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #ffffff22; }
+.widget li:last-child { border-bottom: 0; }
+
+.app-footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 13px; }
