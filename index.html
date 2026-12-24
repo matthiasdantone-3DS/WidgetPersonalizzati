@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widget Personalizzati — Matthias Dantone</title>
+  <meta name="description" content="Crea widget personalizzati per la schermata home del telefono con i dati che scegli tu: orario, voti, prezzi, meteo, promemoria." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">W</span>
+      <div>
+        <h1>Widget Personalizzati</h1>
+        <p class="subtitle">Crea widget per la schermata home con i tuoi dati</p>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="Navigazione principale">
+      <button data-tab="home" class="nav-btn active">Home</button>
+      <button data-tab="builder" class="nav-btn">Crea</button>
+      <button data-tab="mine" class="nav-btn">I miei</button>
+      <button data-tab="account" class="nav-btn">Account</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-home" class="tab active">
+      <div class="hero">
+        <h2>Ciao, sono Matthias Dantone</h2>
+        <p>Studente dell'Istituto Tecnico Buonarroti di Trento. Questa app ti permette di creare widget personalizzati per la schermata home del telefono, con i dati che scegli tu.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Orario</h3>
+          <p>Orologio e data sempre aggiornati.</p>
+        </article>
+        <article class="card">
+          <h3>Voti</h3>
+          <p>Inserisci i tuoi voti e vedi la media.</p>
+        </article>
+        <article class="card">
+          <h3>Prezzi</h3>
+          <p>Tieni d'occhio i prezzi che ti interessano.</p>
+        </article>
+        <article class="card">
+          <h3>Meteo</h3>
+          <p>Previsioni meteo per la tua città.</p>
+        </article>
+        <article class="card">
+          <h3>Promemoria</h3>
+          <p>Lista di cose da fare con conto alla rovescia.</p>
+        </article>
+      </div>
+      <div class="howto">
+        <h3>Come funziona</h3>
+        <ol>
+          <li>Scegli il tipo di widget nella scheda "Crea".</li>
+          <li>Personalizza colori, dimensione e dati.</li>
+          <li>Guarda l'anteprima in tempo reale.</li>
+          <li>Copia il codice e incollalo dove vuoi usarlo.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="tab-builder" class="tab">
+      <div class="builder-layout">
+        <div class="builder-form">
+          <h2>Crea un widget</h2>
+          <label for="w-name">Nome del widget</label>
+          <input id="w-name" type="text" placeholder="Es. Il mio orologio" />
+
+          <label for="w-type">Tipo di dato</label>
+          <select id="w-type">
+            <option value="clock">Orario</option>
+            <option value="grades">Voti</option>
+            <option value="prices">Prezzi</option>
+            <option value="weather">Meteo</option>
+            <option value="reminders">Promemoria</option>
+          </select>
+
+          <div id="config-area"></div>
+
+          <h3>Aspetto</h3>
+          <div class="row">
+            <div>
+              <label for="w-color">Colore testo</label>
+              <input id="w-color" type="color" value="#ffffff" />
+            </div>
+            <div>
+              <label for="w-bg">Colore sfondo</label>
+              <input id="w-bg" type="color" value="#1e3a8a" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="w-size">Dimensione (px)</label>
+              <input id="w-size" type="range" min="12" max="32" value="18" />
+              <span id="w-size-val">18</span>
+            </div>
+            <div>
+              <label for="w-radius">Angoli arrotondati</label>
+              <input id="w-radius" type="range" min="0" max="24" value="12" />
+              <span id="w-radius-val">12</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="btn-preview" class="btn primary">Aggiorna anteprima</button>
+            <button id="btn-save" class="btn">Salva widget</button>
+          </div>
+        </div>
+
+        <div class="builder-preview">
+          <h2>Anteprima</h2>
+          <div id="preview-box" class="preview-box"></div>
+          <h3>Codice da copiare</h3>
+          <textarea id="code-output" readonly rows="8"></textarea>
+          <button id="btn-copy" class="btn primary">Copia codice</button>
+          <p id="copy-msg" class="msg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-mine" class="tab">
+      <h2>I miei widget</h2>
+      <p id="mine-empty" class="muted">Nessun widget salvato. Creane uno nella scheda "Crea".</p>
+      <div id="mine-list" class="mine-list"></div>
+    </section>
+
+    <section id="tab-account" class="tab">
+      <div class="account-box">
+        <h2>Account (demo locale)</h2>
+        <p class="muted">L'account è salvato solo in questo browser. Le password sono salvate come hash (bcrypt con salt). Non usare password vere o importanti.</p>
+        <div id="auth-logged-out">
+          <h3>Accedi</h3>
+          <label for="login-user">Nome utente</label>
+          <input id="login-user" type="text" autocomplete="username" />
+          <label for="login-pass">Password</label>
+          <input id="login-pass" type="password" autocomplete="current-password" />
+          <button id="btn-login" class="btn primary">Accedi</button>
+
+          <h3>Registrati</h3>
+          <label for="reg-user">Nome utente</label>
+          <input id="reg-user" type="text" autocomplete="username" />
+          <label for="reg-pass">Password</label>
+          <input id="reg-pass" type="password" autocomplete="new-password" />
+          <button id="btn-register" class="btn">Registrati</button>
+        </div>
+        <div id="auth-logged-in" hidden>
+          <p>Accesso effettuato come <strong id="auth-name"></strong>.</p>
+          <button id="btn-logout" class="btn">Esci</button>
+        </div>
+        <p id="auth-msg" class="msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Widget Personalizzati — Matthias Dantone, Istituto Tecnico Buonarroti di Trento.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/widgets.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
